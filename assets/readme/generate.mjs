@@ -38,28 +38,28 @@ export const PLUGINS = [
     stats: ['4 skills', 'No setup'],
   },
   {
-    name: 'api-testing', color: '#a3e635', short: 'API cases and specs', category: 'testing', icon: 'Api',
+    name: 'api-testing', color: '#a3e635', short: 'API cases and specs', category: 'testing', icon: 'Api', neutral: true,
     tagline: 'API cases and Playwright specs, both ways',
     detail: 'Contract, endpoint and workflow cases, runnable Playwright + TypeScript + zod specs, and bug drafts.',
     steps: ['Contract', 'Endpoints', 'Workflows', 'Specs', 'Bug draft'],
     stats: ['2 skills', 'No setup'],
   },
   {
-    name: 'ui-testing', color: '#f472b6', short: 'UI cases and specs', category: 'testing', icon: 'Mouse',
+    name: 'ui-testing', color: '#f472b6', short: 'UI cases and specs', category: 'testing', icon: 'Mouse', neutral: true,
     tagline: 'UI test cases and Playwright UI specs',
     detail: 'Click-by-click UI cases from a story, created as Test Cases, and runnable UI specs.',
     steps: ['Story', 'UI cases', 'Test Cases', 'UI specs'],
     stats: ['2 skills', 'ADO_ORG + sign-in'],
   },
   {
-    name: 'bug-suite', color: '#f87171', short: 'Bugs, defects, comments', category: 'bug-tracking', icon: 'BugReport', parallel: true,
+    name: 'bug-suite', color: '#f87171', short: 'Bugs, defects, comments', category: 'bug-tracking', icon: 'BugReport', parallel: true, neutral: true,
     tagline: 'Bugs, defects and comments in house style',
     detail: 'Files story and regression bugs, production defects and ticket comments in Azure DevOps.',
     steps: ['Bug', 'Defect', 'Comment'],
     stats: ['3 skills', 'ADO_ORG + sign-in'],
   },
   {
-    name: 'release-notes-suite', color: '#fbbf24', short: 'Shipped work to notes', category: 'release-management', icon: 'NewReleases',
+    name: 'release-notes-suite', color: '#fbbf24', short: 'Shipped work to notes', category: 'release-management', icon: 'NewReleases', neutral: true,
     tagline: 'From what shipped to what customers read',
     detail: 'Harvest every shipped ticket and untracked PR, then write short, benefit-led release notes.',
     steps: ['Harvest', 'Inventory', 'Suppress', 'Release note'],
@@ -80,7 +80,7 @@ export const PLUGINS = [
     stats: ['1 skill', '16 covers'],
   },
   {
-    name: 'design-intelligence', color: '#f472b6', short: 'Figma to compliant MUI', category: 'design', icon: 'Palette', neutral: true,
+    name: 'design-intelligence', color: '#4ade80', short: 'Figma to compliant MUI', category: 'design', icon: 'Palette', neutral: true,
     tagline: 'From a Figma screen to compliant MUI code',
     detail: 'Analyses the screen, builds it in MUI to your design system, and reviews it until it passes.',
     steps: ['Analyse', 'Generate', 'Review', 'Fix', 'Pass'],
@@ -197,7 +197,7 @@ ${icon(p.icon, x + 26, y + 20, 48, c.color)}<text x="${x + 50}" y="${y + 90}" te
     if (acc.x + pill(0, 0, c.label, NEUTRAL, { size: 14 }).w > 740) { acc.x = 72; acc.y += 36; }
     const b = pill(acc.x, acc.y, c.label, NEUTRAL, { size: 14 }); acc.out += b.svg; acc.x += b.w + 10; return acc;
   }, { x: 72, y: 300, out: '' }).out;
-  return svg(W, H, 'shironigun marketplace: Claude Code plugins for QA, release, design, documentation and career work', `${frame('hero', W, H, '#7c9cff', 30)}
+  return svg(W, H, 'shironigun marketplace: Claude Code plugins for QA, release, design, documentation, video and career work', `${frame('hero', W, H, '#7c9cff', 30)}
 <text x="72" y="104" font-size="16" font-weight="700" letter-spacing="3" fill="#8b97b8">CLAUDE CODE PLUGIN MARKETPLACE</text>
 <text x="72" y="170" font-size="60" font-weight="700" fill="#ffffff">shironigun</text>
 <text x="72" y="222" font-size="30" font-weight="500" fill="#c7d0e6">Plugins for the work around shipping software:</text>

@@ -12,8 +12,8 @@
 <rect x="44" y="40" width="108" height="108" rx="26" fill="#a3e635" fill-opacity=".14" stroke="#a3e635" stroke-opacity=".5"/>
 <g transform="translate(68 64) scale(2.5)" fill="#a3e635"><path d="m14 12-2 2-2-2 2-2zm-2-6 2.12 2.12 2.5-2.5L12 1 7.38 5.62l2.5 2.5zm-6 6 2.12-2.12-2.5-2.5L1 12l4.62 4.62 2.5-2.5zm12 0-2.12 2.12 2.5 2.5L23 12l-4.62-4.62-2.5 2.5zm-6 6-2.12-2.12-2.5 2.5L12 23l4.62-4.62-2.5-2.5z"/></g>
 <rect x="176" y="44" width="76.78" height="27" rx="13.5" fill="#c7d0e6" fill-opacity="0.16" stroke="#c7d0e6" stroke-opacity=".55"/>
-<text x="214.39" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#c7d0e6">Testing</text><rect x="262.78" y="44" width="174.79999999999998" height="27" rx="13.5" fill="#cbd5e1" fill-opacity="0.16" stroke="#cbd5e1" stroke-opacity=".55"/>
-<text x="350.17999999999995" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#cbd5e1">House-style template</text>
+<text x="214.39" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#c7d0e6">Testing</text><rect x="262.78" y="44" width="137.1" height="27" rx="13.5" fill="#93c5fd" fill-opacity="0.16" stroke="#93c5fd" stroke-opacity=".55"/>
+<text x="331.33" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#93c5fd">Product-neutral</text>
 <text x="176" y="112" font-size="34" font-weight="700" fill="#ffffff">api-testing</text>
 <text x="176" y="140" font-size="17" font-weight="500" fill="#a3e635">API cases and Playwright specs, both ways</text>
 <text x="44" y="196" font-size="16" fill="#c7d0e6">Contract, endpoint and workflow cases, runnable Playwright +</text>

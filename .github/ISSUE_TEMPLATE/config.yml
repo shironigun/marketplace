@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/shironigun/marketplace/security/advisories/new
+    about: Private reporting. Never open a public issue for a vulnerability.
+  - name: Claude Code plugin documentation
+    url: https://code.claude.com/docs/en/plugins/overview
+    about: How plugins, marketplaces and installation work in Claude Code.

@@ -1,0 +1,79 @@
+name: Bug report
+description: A plugin, skill or command does not behave as documented.
+title: "bug(<plugin>): <short summary>"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Security problems go through [private reporting](https://github.com/shironigun/marketplace/security/advisories/new), not here.**
+        Do not paste real tickets, customer data, tokens, internal URLs or screenshots of private systems. Use illustrative values.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - qa-toolkit
+        - bug-suite
+        - release-notes-suite
+        - ui-testing
+        - api-testing
+        - qa-engineering
+        - feature-explainer
+        - how-to-guides
+        - design-intelligence
+        - standout
+        - screenplay
+        - marketplace (repository, manifest or tooling)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From `claude plugin details <plugin>@shironigun` or the plugin's `.claude-plugin/plugin.json`.
+      placeholder: "0.9.3"
+    validations:
+      required: true
+  - type: input
+    id: claude-code
+    attributes:
+      label: Claude Code version and surface
+      placeholder: "2.1.300, CLI on macOS / desktop app / VS Code extension"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command or skill you ran, and what it did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. claude plugin install ...@shironigun
+        2. Run /...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or errors (redacted)
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed every real name, ticket, URL, token and customer detail from this report.
+          required: true

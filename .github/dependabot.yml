@@ -1,0 +1,40 @@
+# Version updates for the packages this repository ships or runs in CI.
+# Security updates are a repository setting and stay enabled separately.
+# The screenplay engine's fixtures under plugins/screenplay/engine/fixtures are test inputs, not shipped
+# dependencies, so they are not listed here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+      include: scope
+
+  - package-ecosystem: npm
+    directory: /plugins/how-to-guides/skills/how-to-guide/scripts
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      how-to-guides:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: npm
+    directory: /plugins/qa-engineering/template
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      qa-engineering-template:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope

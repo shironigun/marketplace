@@ -1,6 +1,6 @@
 // Draws every README image from one table, so the art stays consistent.
 //   node assets/readme/generate.mjs
-// Writes hero.svg, map.svg, how-it-works.svg, and cards/<plugin>.svg + banners/<plugin>.svg for every
+// Writes hero.svg, map.svg, how-it-works.svg, architecture.svg, quality-gates.svg, and cards/<plugin>.svg + banners/<plugin>.svg for every
 // plugin in PLUGINS. Add a plugin: add a row here, run it, and link the card from the root README.
 // Icons are Material Icons (filled), Apache-2.0 / MIT via @mui/icons-material, stored in icons.json.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -263,6 +263,72 @@ ${i < 3 ? `<path d="M${x + sw + 8} 190h24m-8 -8 8 8-8 8" fill="none" stroke="#7c
   }).join('\n');
   return svg(W, H, 'How a plugin reaches your session', `${frame('how', W, H, '#7c9cff', 26)}
 <text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">From marketplace to your session</text>
+${body}`);
+}
+
+// ---- Architecture: what lives in this repository, what Claude Code does with it, what stays on your machine ----
+function architecture() {
+  const W = 1280, H = 560, A = '#7c9cff';
+  const panel = (x, y, w, h, label, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="#ffffff" fill-opacity=".035" stroke="${color}" stroke-opacity=".35" stroke-dasharray="6 6"/>
+<text x="${x + 24}" y="${y + 34}" font-size="13" font-weight="700" letter-spacing="2" fill="${color}">${esc(label)}</text>`;
+  const block = (x, y, w, ic, title, sub, color) => `<rect x="${x}" y="${y}" width="${w}" height="92" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<rect x="${x + 16}" y="${y + 18}" width="56" height="56" rx="14" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-opacity=".5"/>
+${icon(ic, x + 28, y + 30, 32, color)}
+<text x="${x + 88}" y="${y + 40}" font-size="17" font-weight="700" fill="#ffffff">${esc(title)}</text>
+${wrap(sub, 13.5, w - 104).slice(0, 2).map((l, i) => `<text x="${x + 88}" y="${y + 62 + i * 18}" font-size="13.5" fill="#c7d0e6">${esc(l)}</text>`).join('\n')}`;
+  const down = (x, y) => `<path d="M${x} ${y}v14m-6 -6 6 6 6-6" fill="none" stroke="${A}" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const right = (x, y, w, label) => `<path d="M${x} ${y}h${w}m-8 -8 8 8-8 8" fill="none" stroke="${A}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+${label ? `<text x="${x + w / 2}" y="${y - 12}" text-anchor="middle" font-size="12.5" fill="#9db4ff" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">${esc(label)}</text>` : ''}`;
+  // Left: this repository. Middle: Claude Code. Right: your machine.
+  const L = 64, LW = 420, M = 560, MW = 220, R = 856, RW = 360;
+  return svg(W, H, 'How the marketplace is built: a catalog of plugins in this repository, installed by Claude Code, with your org facts and credentials kept on your machine', `${frame('arch', W, H, A, 26)}
+<text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">How the marketplace is built</text>
+<text x="64" y="94" font-size="15" fill="#8b97b8">The method ships in this repository. Your facts and credentials never leave your machine.</text>
+${panel(L, 124, LW, 404, 'THIS REPOSITORY', '#9db4ff')}
+${block(L + 20, 176, LW - 40, 'Storefront', 'Catalog', '.claude-plugin/marketplace.json lists 11 plugins', '#7c9cff')}
+${down(L + LW / 2, 272)}
+${block(L + 20, 292, LW - 40, 'Extension', 'Plugin', 'plugin.json with version, licence and network hosts, an icon and a README', '#38bdf8')}
+${down(L + LW / 2, 388)}
+${block(L + 20, 408, LW - 40, 'AccountTree', 'Components', 'Skills (the method), agents, commands, hooks, pinned MCP servers, scripts', '#2dd4bf')}
+${right(L + LW + 12, 330, M - L - LW - 24, 'install')}
+<rect x="${M}" y="214" width="${MW}" height="232" rx="22" fill="#7c9cff" fill-opacity=".08" stroke="#7c9cff" stroke-opacity=".5"/>
+<rect x="${M + MW / 2 - 34}" y="238" width="68" height="68" rx="18" fill="#7c9cff" fill-opacity=".16" stroke="#7c9cff" stroke-opacity=".5"/>
+${icon('Terminal', M + MW / 2 - 20, 252, 40, '#9db4ff')}
+<text x="${M + MW / 2}" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Claude Code</text>
+<text x="${M + MW / 2}" y="360" text-anchor="middle" font-size="13.5" fill="#c7d0e6">CLI, desktop app or VS Code</text>
+<text x="${M + MW / 2}" y="394" text-anchor="middle" font-size="13" fill="#9db4ff" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">/plugin:skill</text>
+<text x="${M + MW / 2}" y="418" text-anchor="middle" font-size="12.5" fill="#8b97b8">in your session</text>
+${right(M + MW + 12, 330, R - M - MW - 24, 'your OK')}
+${panel(R, 124, RW, 404, 'YOUR MACHINE', '#2dd4bf')}
+${block(R + 20, 176, RW - 40, 'Lock', 'Org facts', 'Tracker, fields and brand in a git-ignored local profile', '#2dd4bf')}
+${block(R + 20, 292, RW - 40, 'VerifiedUser', 'Credentials', 'Interactive sign-in or your own .env, never in the repo', '#a3e635')}
+${block(R + 20, 408, RW - 40, 'Hub', 'Your tools', 'Azure DevOps, Playwright, Figma and MUI docs', '#fbbf24')}`);
+}
+
+// ---- Quality gates: what every change passes on its way to main ----
+function qualityGates() {
+  const W = 1280, H = 300, A = '#2dd4bf';
+  const gates = [
+    { icon: 'AccountTree', title: 'Branch', text: 'type/scope-topic, one piece of work' },
+    { icon: 'CheckCircle', title: 'Pre-commit', text: 'Validator on the staged files' },
+    { icon: 'Lock', title: 'Pre-push', text: 'Full validator and commit identity' },
+    { icon: 'Description', title: 'Pull request', text: 'Template, audit and linked issue' },
+    { icon: 'Bolt', title: 'CI', text: 'Validator and plugin tests, read-only token' },
+    { icon: 'NewReleases', title: 'Merge', text: 'Maintainer review and a version bump' },
+  ];
+  const gap = 22, cw = (W - 128 - gap * (gates.length - 1)) / gates.length;
+  const body = gates.map((g, i) => {
+    const x = 64 + i * (cw + gap);
+    return `<rect x="${x}" y="104" width="${cw}" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<circle cx="${x + 34}" cy="140" r="20" fill="${A}" fill-opacity=".15" stroke="${A}" stroke-opacity=".5"/>
+${icon(g.icon, x + 23, 129, 22, A)}
+<text x="${x + 62}" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE ${i + 1}</text>
+<text x="${x + 62}" y="155" font-size="15.5" font-weight="700" fill="#ffffff">${esc(g.title)}</text>
+${wrap(g.text, 13.5, cw - 32).slice(0, 3).map((l, j) => `<text x="${x + 16}" y="${192 + j * 19}" font-size="13.5" fill="#c7d0e6">${esc(l)}</text>`).join('\n')}
+${i < gates.length - 1 ? `<path d="M${x + cw + 4} 179h${gap - 8}m-6 -6 6 6-6 6" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
+  }).join('\n');
+  return svg(W, H, 'Every change passes six gates: branch, pre-commit, pre-push, pull request, CI, merge', `${frame('gates', W, H, A, 26)}
+<text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">Every change passes the same gates</text>
 ${body}`);
 }
 
@@ -655,8 +721,10 @@ const write = (rel, text) => { const p = join(HERE, rel); mkdirSync(dirname(p), 
 write('hero.svg', hero());
 write('map.svg', map());
 write('how-it-works.svg', howItWorks());
+write('architecture.svg', architecture());
+write('quality-gates.svg', qualityGates());
 for (const p of PLUGINS) {
   write(`cards/${p.name}.svg`, card(p)); write(`banners/${p.name}.svg`, banner(p));
   write(`usecases/${p.name}.svg`, usecase(p)); write(`diagrams/${p.name}.svg`, diagram(p));
 }
-console.log(`Wrote hero, map, how-it-works and ${PLUGINS.length} cards, banners, use cases and diagrams.`);
+console.log(`Wrote hero, map, how-it-works, architecture, quality gates and ${PLUGINS.length} cards, banners, use cases and diagrams.`);

@@ -579,28 +579,9 @@ own git-ignored `.env`. See the [plugin security docs](https://code.claude.com/d
 One repository, one catalog, eleven self-contained plugins. Claude Code reads the catalog when you add the
 marketplace, installs the plugins you pick, and loads their components into your session.
 
-```mermaid
-flowchart LR
-  subgraph repo["shironigun/marketplace"]
-    cat[".claude-plugin/marketplace.json<br/>catalog of 11 plugins"]
-    plug["plugins/NAME/"]
-    man["plugin.json<br/>version, license, network hosts"]
-    sk["skills/ with SKILL.md<br/>and references/"]
-    ag["agents/ and commands/"]
-    mcp[".mcp.json<br/>pinned MCP servers"]
-    cat --> plug
-    plug --> man
-    plug --> sk
-    plug --> ag
-    plug --> mcp
-  end
-  cc["Claude Code<br/>CLI, desktop app, VS Code"]
-  cc -- "plugin marketplace add" --> cat
-  cc -- "plugin install NAME@shironigun" --> plug
-  sk --> sess["Your session<br/>/NAME:skill"]
-  mcp --> ext["Azure DevOps, Playwright,<br/>Figma, MUI docs<br/>signed in as you"]
-  sess -. "draft, your approval, then write" .-> ext
-```
+<p align="center">
+  <img src="assets/readme/architecture.svg" alt="How the marketplace is built: the catalog, plugins and components live in this repository; Claude Code installs them into your session; your org facts, credentials and tools stay on your machine, and writes wait for your OK" width="100%">
+</p>
 
 | Layer | What lives there | Who owns the facts |
 |---|---|---|
@@ -625,15 +606,9 @@ Every rule below is checked by a tool, not left to review alone.
 | Evaluations | `claude plugin eval` suites: qa-engineering (9 cases), screenplay (16 cases) | Run locally with `claude plugin eval` |
 | Dependencies | Lockfiles committed; Dependabot version and security updates; CodeQL code scanning | GitHub |
 
-```mermaid
-flowchart LR
-  b["Branch<br/>type/scope-topic"] --> pc["pre-commit<br/>validator on staged files"]
-  pc --> pp["pre-push<br/>full validator"]
-  pp --> pr["Pull request<br/>template and audit"]
-  pr --> ci["CI<br/>validator and plugin tests"]
-  ci --> rv["Maintainer review<br/>and merge"]
-  rv --> up["Version bump<br/>users run plugin update"]
-```
+<p align="center">
+  <img src="assets/readme/quality-gates.svg" alt="Every change passes six gates: branch, pre-commit validator, pre-push validator, pull request, CI, and maintainer merge with a version bump" width="100%">
+</p>
 
 ## Maturity and roadmap
 

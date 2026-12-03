@@ -590,6 +590,7 @@ marketplace, installs the plugins you pick, and loads their components into your
 | Components | Skills (the method), agents, commands, hooks, MCP server definitions, helper scripts | This repository |
 | Org facts | Tracker, boards, fields, brand, house profile | **You**, in git-ignored files in your own project |
 | Credentials | Sign-in sessions and tokens | **You**, through each provider's interactive sign-in or your own `.env` |
+| Your tools | Azure DevOps, Playwright, Figma and the MUI docs, reached through the MCP servers the plugins pin | **You**, with your own accounts |
 
 ## Engineering standards
 

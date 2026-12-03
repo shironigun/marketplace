@@ -267,68 +267,64 @@ ${body}`);
 }
 
 // ---- Architecture: what lives in this repository, what Claude Code does with it, what stays on your machine ----
+// Picture first: icons and short labels only. The README's layer table carries the detail.
 function architecture() {
-  const W = 1280, H = 560, A = '#7c9cff';
+  const W = 1280, H = 470, A = '#7c9cff';
+  const MONO = `font-family="Consolas, 'Cascadia Mono', Menlo, monospace"`;
   const panel = (x, y, w, h, label, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="#ffffff" fill-opacity=".035" stroke="${color}" stroke-opacity=".35" stroke-dasharray="6 6"/>
 <text x="${x + 24}" y="${y + 34}" font-size="13" font-weight="700" letter-spacing="2" fill="${color}">${esc(label)}</text>`;
-  const block = (x, y, w, ic, title, sub, color) => `<rect x="${x}" y="${y}" width="${w}" height="92" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<rect x="${x + 16}" y="${y + 18}" width="56" height="56" rx="14" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-opacity=".5"/>
-${icon(ic, x + 28, y + 30, 32, color)}
-<text x="${x + 88}" y="${y + 40}" font-size="17" font-weight="700" fill="#ffffff">${esc(title)}</text>
-${wrap(sub, 13.5, w - 104).slice(0, 2).map((l, i) => `<text x="${x + 88}" y="${y + 62 + i * 18}" font-size="13.5" fill="#c7d0e6">${esc(l)}</text>`).join('\n')}`;
-  const down = (x, y) => `<path d="M${x} ${y}v14m-6 -6 6 6 6-6" fill="none" stroke="${A}" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const block = (x, y, w, ic, title, sub, color) => `<rect x="${x}" y="${y}" width="${w}" height="84" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<rect x="${x + 16}" y="${y + 14}" width="56" height="56" rx="14" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-opacity=".5"/>
+${icon(ic, x + 28, y + 26, 32, color)}
+<text x="${x + 88}" y="${y + 38}" font-size="18" font-weight="700" fill="#ffffff">${esc(title)}</text>
+<text x="${x + 88}" y="${y + 61}" font-size="13" fill="#8b97b8" ${MONO}>${esc(sub)}</text>`;
+  const down = (x, y) => `<path d="M${x} ${y}v12m-6 -6 6 6 6-6" fill="none" stroke="${A}" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
   const right = (x, y, w, label) => `<path d="M${x} ${y}h${w}m-8 -8 8 8-8 8" fill="none" stroke="${A}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-${label ? `<text x="${x + w / 2}" y="${y - 12}" text-anchor="middle" font-size="12.5" fill="#9db4ff" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">${esc(label)}</text>` : ''}`;
+${label ? `<text x="${x + w / 2}" y="${y - 12}" text-anchor="middle" font-size="12.5" fill="#9db4ff" ${MONO}>${esc(label)}</text>` : ''}`;
   // Left: this repository. Middle: Claude Code. Right: your machine.
-  const L = 64, LW = 420, M = 560, MW = 220, R = 856, RW = 360;
-  return svg(W, H, 'How the marketplace is built: a catalog of plugins in this repository, installed by Claude Code, with your org facts and credentials kept on your machine', `${frame('arch', W, H, A, 26)}
-<text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">How the marketplace is built</text>
-<text x="64" y="94" font-size="15" fill="#8b97b8">The method ships in this repository. Your facts and credentials never leave your machine.</text>
-${panel(L, 124, LW, 404, 'THIS REPOSITORY', '#9db4ff')}
-${block(L + 20, 176, LW - 40, 'Storefront', 'Catalog', '.claude-plugin/marketplace.json lists 11 plugins', '#7c9cff')}
-${down(L + LW / 2, 272)}
-${block(L + 20, 292, LW - 40, 'Extension', 'Plugin', 'plugin.json with version, licence and network hosts, an icon and a README', '#38bdf8')}
-${down(L + LW / 2, 388)}
-${block(L + 20, 408, LW - 40, 'AccountTree', 'Components', 'Skills (the method), agents, commands, hooks, pinned MCP servers, scripts', '#2dd4bf')}
-${right(L + LW + 12, 330, M - L - LW - 24, 'install')}
-<rect x="${M}" y="214" width="${MW}" height="232" rx="22" fill="#7c9cff" fill-opacity=".08" stroke="#7c9cff" stroke-opacity=".5"/>
-<rect x="${M + MW / 2 - 34}" y="238" width="68" height="68" rx="18" fill="#7c9cff" fill-opacity=".16" stroke="#7c9cff" stroke-opacity=".5"/>
-${icon('Terminal', M + MW / 2 - 20, 252, 40, '#9db4ff')}
-<text x="${M + MW / 2}" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Claude Code</text>
-<text x="${M + MW / 2}" y="360" text-anchor="middle" font-size="13.5" fill="#c7d0e6">CLI, desktop app or VS Code</text>
-<text x="${M + MW / 2}" y="394" text-anchor="middle" font-size="13" fill="#9db4ff" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">/plugin:skill</text>
-<text x="${M + MW / 2}" y="418" text-anchor="middle" font-size="12.5" fill="#8b97b8">in your session</text>
-${right(M + MW + 12, 330, R - M - MW - 24, 'your OK')}
-${panel(R, 124, RW, 404, 'YOUR MACHINE', '#2dd4bf')}
-${block(R + 20, 176, RW - 40, 'Lock', 'Org facts', 'Tracker, fields and brand in a git-ignored local profile', '#2dd4bf')}
-${block(R + 20, 292, RW - 40, 'VerifiedUser', 'Credentials', 'Interactive sign-in or your own .env, never in the repo', '#a3e635')}
-${block(R + 20, 408, RW - 40, 'Hub', 'Your tools', 'Azure DevOps, Playwright, Figma and MUI docs', '#fbbf24')}`);
+  const L = 64, LW = 420, M = 560, MW = 220, R = 856, RW = 360, T = 40, mid = 238;
+  return svg(W, H, 'How the marketplace is built: the catalog, plugins and their components live in this repository; Claude Code installs them into your session; your org facts, credentials and tools stay on your machine', `${frame('arch', W, H, A, 26)}
+${panel(L, T, LW, 392, 'THIS REPOSITORY', '#9db4ff')}
+${block(L + 20, T + 56, LW - 40, 'Storefront', 'Catalog', 'marketplace.json', '#7c9cff')}
+${down(L + LW / 2, T + 146)}
+${block(L + 20, T + 164, LW - 40, 'Extension', 'Plugin', 'plugin.json · icon · README', '#38bdf8')}
+${down(L + LW / 2, T + 254)}
+${block(L + 20, T + 272, LW - 40, 'AccountTree', 'Components', 'skills · agents · hooks · MCP', '#2dd4bf')}
+${right(L + LW + 12, mid, M - L - LW - 24, 'install')}
+<rect x="${M}" y="${mid - 106}" width="${MW}" height="212" rx="22" fill="#7c9cff" fill-opacity=".08" stroke="#7c9cff" stroke-opacity=".5"/>
+<rect x="${M + MW / 2 - 38}" y="${mid - 82}" width="76" height="76" rx="20" fill="#7c9cff" fill-opacity=".16" stroke="#7c9cff" stroke-opacity=".5"/>
+${icon('Terminal', M + MW / 2 - 23, mid - 67, 46, '#9db4ff')}
+<text x="${M + MW / 2}" y="${mid + 36}" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Claude Code</text>
+<text x="${M + MW / 2}" y="${mid + 66}" text-anchor="middle" font-size="14" fill="#9db4ff" ${MONO}>/plugin:skill</text>
+${right(M + MW + 12, mid, R - M - MW - 24, 'your OK')}
+${panel(R, T, RW, 392, 'YOUR MACHINE', '#2dd4bf')}
+${block(R + 20, T + 56, RW - 40, 'Lock', 'Org facts', 'git-ignored profile', '#2dd4bf')}
+${block(R + 20, T + 164, RW - 40, 'VerifiedUser', 'Credentials', 'your sign-in or .env', '#a3e635')}
+${block(R + 20, T + 272, RW - 40, 'Hub', 'Your tools', 'tracker · browser · design', '#fbbf24')}`);
 }
 
-// ---- Quality gates: what every change passes on its way to main ----
+// ---- Quality gates: what every change passes on its way to main. Icons and names only; the README table has the rules. ----
 function qualityGates() {
-  const W = 1280, H = 300, A = '#2dd4bf';
+  const W = 1280, H = 230, A = '#2dd4bf';
   const gates = [
-    { icon: 'AccountTree', title: 'Branch', text: 'type/scope-topic, one piece of work' },
-    { icon: 'CheckCircle', title: 'Pre-commit', text: 'Validator on the staged files' },
-    { icon: 'Lock', title: 'Pre-push', text: 'Full validator and commit identity' },
-    { icon: 'Description', title: 'Pull request', text: 'Template, audit and linked issue' },
-    { icon: 'Bolt', title: 'CI', text: 'Validator and plugin tests, read-only token' },
-    { icon: 'NewReleases', title: 'Merge', text: 'Maintainer review and a version bump' },
+    { icon: 'AccountTree', title: 'Branch' },
+    { icon: 'CheckCircle', title: 'Pre-commit' },
+    { icon: 'Lock', title: 'Pre-push' },
+    { icon: 'Description', title: 'Pull request' },
+    { icon: 'Bolt', title: 'CI' },
+    { icon: 'NewReleases', title: 'Merge' },
   ];
-  const gap = 22, cw = (W - 128 - gap * (gates.length - 1)) / gates.length;
+  const x0 = 130, dx = (W - 2 * x0) / (gates.length - 1), cy = 100, r = 40;
   const body = gates.map((g, i) => {
-    const x = 64 + i * (cw + gap);
-    return `<rect x="${x}" y="104" width="${cw}" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="${x + 34}" cy="140" r="20" fill="${A}" fill-opacity=".15" stroke="${A}" stroke-opacity=".5"/>
-${icon(g.icon, x + 23, 129, 22, A)}
-<text x="${x + 62}" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE ${i + 1}</text>
-<text x="${x + 62}" y="155" font-size="15.5" font-weight="700" fill="#ffffff">${esc(g.title)}</text>
-${wrap(g.text, 13.5, cw - 32).slice(0, 3).map((l, j) => `<text x="${x + 16}" y="${192 + j * 19}" font-size="13.5" fill="#c7d0e6">${esc(l)}</text>`).join('\n')}
-${i < gates.length - 1 ? `<path d="M${x + cw + 4} 179h${gap - 8}m-6 -6 6 6-6 6" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
+    const x = x0 + dx * i;
+    return `<circle cx="${x}" cy="${cy}" r="${r}" fill="#0f2a33" stroke="${A}" stroke-opacity=".6" stroke-width="1.8"/>
+${icon(g.icon, x - 17, cy - 17, 34, A)}
+<text x="${x}" y="${cy + r + 30}" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">${esc(g.title)}</text>
+<text x="${x}" y="${cy + r + 52}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE ${i + 1}</text>
+${i < gates.length - 1 ? `<path d="M${x + dx / 2 - 5} ${cy - 7}l7 7-7 7" fill="none" stroke="${A}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
   }).join('\n');
   return svg(W, H, 'Every change passes six gates: branch, pre-commit, pre-push, pull request, CI, merge', `${frame('gates', W, H, A, 26)}
-<text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">Every change passes the same gates</text>
+<path d="M${x0} ${cy}H${W - x0}" stroke="${A}" stroke-opacity=".35" stroke-width="3"/>
 ${body}`);
 }
 

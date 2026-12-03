@@ -1,62 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Every change passes six gates: branch, pre-commit, pre-push, pull request, CI, merge" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="230" viewBox="0 0 1280 230" role="img" aria-label="Every change passes six gates: branch, pre-commit, pre-push, pull request, CI, merge" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
 <title>Every change passes six gates: branch, pre-commit, pre-push, pull request, CI, merge</title>
 <defs>
   <linearGradient id="gates-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#151d3b"/></linearGradient>
   <radialGradient id="gates-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".28"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
   <pattern id="gates-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
 </defs>
-<rect width="1280" height="300" rx="26" fill="url(#gates-bg)"/>
-<rect width="1280" height="300" rx="26" fill="url(#gates-dots)"/>
-<rect width="1280" height="300" rx="26" fill="url(#gates-glow)"/>
-<rect x=".5" y=".5" width="1279" height="299" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-<text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">Every change passes the same gates</text>
-<rect x="64" y="104" width="173.66666666666666" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="98" cy="140" r="20" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
-<g transform="translate(87 129) scale(0.9166666666666666)" fill="#2dd4bf"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g>
-<text x="126" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 1</text>
-<text x="126" y="155" font-size="15.5" font-weight="700" fill="#ffffff">Branch</text>
-<text x="80" y="192" font-size="13.5" fill="#c7d0e6">type/scope-topic,</text>
-<text x="80" y="211" font-size="13.5" fill="#c7d0e6">one piece of work</text>
-<path d="M241.66666666666666 179h14m-6 -6 6 6-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="259.66666666666663" y="104" width="173.66666666666666" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="293.66666666666663" cy="140" r="20" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
-<g transform="translate(282.66666666666663 129) scale(0.9166666666666666)" fill="#2dd4bf"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></g>
-<text x="321.66666666666663" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 2</text>
-<text x="321.66666666666663" y="155" font-size="15.5" font-weight="700" fill="#ffffff">Pre-commit</text>
-<text x="275.66666666666663" y="192" font-size="13.5" fill="#c7d0e6">Validator on the</text>
-<text x="275.66666666666663" y="211" font-size="13.5" fill="#c7d0e6">staged files</text>
-<path d="M437.33333333333326 179h14m-6 -6 6 6-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="455.3333333333333" y="104" width="173.66666666666666" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="489.3333333333333" cy="140" r="20" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
-<g transform="translate(478.3333333333333 129) scale(0.9166666666666666)" fill="#2dd4bf"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2m-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1z"/></g>
-<text x="517.3333333333333" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 3</text>
-<text x="517.3333333333333" y="155" font-size="15.5" font-weight="700" fill="#ffffff">Pre-push</text>
-<text x="471.3333333333333" y="192" font-size="13.5" fill="#c7d0e6">Full validator and</text>
-<text x="471.3333333333333" y="211" font-size="13.5" fill="#c7d0e6">commit identity</text>
-<path d="M633 179h14m-6 -6 6 6-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="651" y="104" width="173.66666666666666" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="685" cy="140" r="20" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
-<g transform="translate(674 129) scale(0.9166666666666666)" fill="#2dd4bf"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
-<text x="713" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 4</text>
-<text x="713" y="155" font-size="15.5" font-weight="700" fill="#ffffff">Pull request</text>
-<text x="667" y="192" font-size="13.5" fill="#c7d0e6">Template, audit and</text>
-<text x="667" y="211" font-size="13.5" fill="#c7d0e6">linked issue</text>
-<path d="M828.6666666666666 179h14m-6 -6 6 6-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="846.6666666666666" y="104" width="173.66666666666666" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="880.6666666666666" cy="140" r="20" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
-<g transform="translate(869.6666666666666 129) scale(0.9166666666666666)" fill="#2dd4bf"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66s.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21"/></g>
-<text x="908.6666666666666" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 5</text>
-<text x="908.6666666666666" y="155" font-size="15.5" font-weight="700" fill="#ffffff">CI</text>
-<text x="862.6666666666666" y="192" font-size="13.5" fill="#c7d0e6">Validator and</text>
-<text x="862.6666666666666" y="211" font-size="13.5" fill="#c7d0e6">plugin tests,</text>
-<text x="862.6666666666666" y="230" font-size="13.5" fill="#c7d0e6">read-only token</text>
-<path d="M1024.3333333333333 179h14m-6 -6 6 6-6 6" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1042.3333333333333" y="104" width="173.66666666666666" height="150" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="1076.3333333333333" cy="140" r="20" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
-<g transform="translate(1065.3333333333333 129) scale(0.9166666666666666)" fill="#2dd4bf"><path d="m23 12-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68zm-10 5h-2v-2h2zm0-4h-2V7h2z"/></g>
-<text x="1104.3333333333333" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 6</text>
-<text x="1104.3333333333333" y="155" font-size="15.5" font-weight="700" fill="#ffffff">Merge</text>
-<text x="1058.3333333333333" y="192" font-size="13.5" fill="#c7d0e6">Maintainer review</text>
-<text x="1058.3333333333333" y="211" font-size="13.5" fill="#c7d0e6">and a version bump</text>
+<rect width="1280" height="230" rx="26" fill="url(#gates-bg)"/>
+<rect width="1280" height="230" rx="26" fill="url(#gates-dots)"/>
+<rect width="1280" height="230" rx="26" fill="url(#gates-glow)"/>
+<rect x=".5" y=".5" width="1279" height="229" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<path d="M130 100H1150" stroke="#2dd4bf" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="130" cy="100" r="40" fill="#0f2a33" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="1.8"/>
+<g transform="translate(113 83) scale(1.4166666666666667)" fill="#2dd4bf"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g>
+<text x="130" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Branch</text>
+<text x="130" y="192" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 1</text>
+<path d="M227 93l7 7-7 7" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="334" cy="100" r="40" fill="#0f2a33" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="1.8"/>
+<g transform="translate(317 83) scale(1.4166666666666667)" fill="#2dd4bf"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></g>
+<text x="334" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Pre-commit</text>
+<text x="334" y="192" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 2</text>
+<path d="M431 93l7 7-7 7" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="538" cy="100" r="40" fill="#0f2a33" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="1.8"/>
+<g transform="translate(521 83) scale(1.4166666666666667)" fill="#2dd4bf"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2m-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1z"/></g>
+<text x="538" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Pre-push</text>
+<text x="538" y="192" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 3</text>
+<path d="M635 93l7 7-7 7" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="742" cy="100" r="40" fill="#0f2a33" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="1.8"/>
+<g transform="translate(725 83) scale(1.4166666666666667)" fill="#2dd4bf"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
+<text x="742" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Pull request</text>
+<text x="742" y="192" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 4</text>
+<path d="M839 93l7 7-7 7" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946" cy="100" r="40" fill="#0f2a33" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="1.8"/>
+<g transform="translate(929 83) scale(1.4166666666666667)" fill="#2dd4bf"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66s.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21"/></g>
+<text x="946" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">CI</text>
+<text x="946" y="192" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 5</text>
+<path d="M1043 93l7 7-7 7" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1150" cy="100" r="40" fill="#0f2a33" stroke="#2dd4bf" stroke-opacity=".6" stroke-width="1.8"/>
+<g transform="translate(1133 83) scale(1.4166666666666667)" fill="#2dd4bf"><path d="m23 12-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68zm-10 5h-2v-2h2zm0-4h-2V7h2z"/></g>
+<text x="1150" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Merge</text>
+<text x="1150" y="192" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8b97b8">GATE 6</text>
 
 </svg>

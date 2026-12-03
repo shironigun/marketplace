@@ -314,11 +314,7 @@ A QA department has run it live on their own products and projects
 
 <p align="center"><a href="plugins/qa-engineering/"><img src="assets/readme/usecases/qa-engineering.svg" alt="qa-engineering in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How qa-engineering works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/qa-engineering.svg" alt="How qa-engineering works" width="100%"></p>
-</details>
 
 ### [qa-toolkit](plugins/qa-toolkit/)
 
@@ -327,11 +323,7 @@ push them to your tracker. The lightweight, à-la-carte alternative to `qa-engin
 
 <p align="center"><a href="plugins/qa-toolkit/"><img src="assets/readme/usecases/qa-toolkit.svg" alt="qa-toolkit in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How qa-toolkit works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/qa-toolkit.svg" alt="How qa-toolkit works" width="100%"></p>
-</details>
 
 ### [api-testing](plugins/api-testing/)
 
@@ -341,11 +333,7 @@ a review-ready bug. Product-neutral: it works on any HTTP API, with your convent
 
 <p align="center"><a href="plugins/api-testing/"><img src="assets/readme/usecases/api-testing.svg" alt="api-testing in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How api-testing works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/api-testing.svg" alt="How api-testing works" width="100%"></p>
-</details>
 
 ### [ui-testing](plugins/ui-testing/)
 
@@ -355,11 +343,7 @@ your conventions in a local profile.
 
 <p align="center"><a href="plugins/ui-testing/"><img src="assets/readme/usecases/ui-testing.svg" alt="ui-testing in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How ui-testing works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/ui-testing.svg" alt="How ui-testing works" width="100%"></p>
-</details>
 
 ### [bug-suite](plugins/bug-suite/)
 
@@ -368,11 +352,7 @@ Azure DevOps project, in a defined QA house style. Your boards and fields are di
 
 <p align="center"><a href="plugins/bug-suite/"><img src="assets/readme/usecases/bug-suite.svg" alt="bug-suite in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How bug-suite works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/bug-suite.svg" alt="How bug-suite works" width="100%"></p>
-</details>
 
 ### [release-notes-suite](plugins/release-notes-suite/)
 
@@ -382,11 +362,7 @@ technical draft) into audience-facing release notes, one variant per client-faci
 
 <p align="center"><a href="plugins/release-notes-suite/"><img src="assets/readme/usecases/release-notes-suite.svg" alt="release-notes-suite in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How release-notes-suite works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/release-notes-suite.svg" alt="How release-notes-suite works" width="100%"></p>
-</details>
 
 ### [feature-explainer](plugins/feature-explainer/)
 
@@ -400,11 +376,7 @@ layout checks.
 
 <p align="center"><a href="plugins/feature-explainer/"><img src="assets/readme/usecases/feature-explainer.svg" alt="feature-explainer in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How feature-explainer works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/feature-explainer.svg" alt="How feature-explainer works" width="100%"></p>
-</details>
 
 <p align="center"><a href="plugins/feature-explainer/"><img src="assets/readme/previews/feature-explainer.png" alt="An example explainer page for a made-up feature: the journey from customer message to agent reply" width="85%"></a></p>
 
@@ -418,11 +390,7 @@ font and house rules live in your own `howto-brand.json`, never in the plugin.
 
 <p align="center"><a href="plugins/how-to-guides/"><img src="assets/readme/usecases/how-to-guides.svg" alt="how-to-guides in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How how-to-guides works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/how-to-guides.svg" alt="How how-to-guides works" width="100%"></p>
-</details>
 
 <p align="center"><a href="plugins/how-to-guides/"><img src="assets/readme/previews/how-to-guides.png" alt="Three pages of an example guide for a made-up feature: the cover, the summary and contents, and numbered steps" width="85%"></a></p>
 
@@ -435,11 +403,7 @@ the plugin ships only labelled examples. Co-authored by Ayesha Imtiaz and shiron
 
 <p align="center"><a href="plugins/design-intelligence/"><img src="assets/readme/usecases/design-intelligence.svg" alt="design-intelligence in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How design-intelligence works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/design-intelligence.svg" alt="How design-intelligence works" width="100%"></p>
-</details>
 
 ### [standout](plugins/standout/)
 
@@ -453,11 +417,7 @@ each section before it is final. It never logs in to or automates LinkedIn; the 
 
 <p align="center"><a href="plugins/standout/"><img src="assets/readme/usecases/standout.svg" alt="standout in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How standout works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/standout.svg" alt="How standout works" width="100%"></p>
-</details>
 
 ### [screenplay](plugins/screenplay/)
 
@@ -471,11 +431,7 @@ your comments on the film fix its source.
 
 <p align="center"><a href="plugins/screenplay/"><img src="assets/readme/usecases/screenplay.svg" alt="screenplay in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How screenplay works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/screenplay.svg" alt="How screenplay works" width="100%"></p>
-</details>
 
 ---
 

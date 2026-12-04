@@ -1,0 +1,74 @@
+name: Validate
+
+# Runs the marketplace validator and the plugins' own tests on every pull request and on main.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only token: this workflow never writes to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Marketplace validator
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Check the pull request's own commits, not GitHub's merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python -m pip install --disable-pip-version-check pyyaml==6.0.2
+
+      - name: Run the validator
+        # The validator checks that the local git identity is the maintainer's noreply address, which only
+        # applies to people committing. CI sets it so the run checks content and the pull request's commits.
+        run: |
+          git config user.name shironigun
+          git config user.email 102178470+shironigun@users.noreply.github.com
+          python scripts/validate.py
+
+  plugin-tests:
+    name: Plugin tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: screenplay engine tests
+        run: node --test plugins/screenplay/engine/test/*.test.js
+
+      - name: standout script tests
+        run: node --test plugins/standout/skills/revamp/scripts/test/scripts.test.mjs
+
+      - name: feature-explainer content lint
+        run: node plugins/feature-explainer/skills/feature-explainer/scripts/lint-content.test.js
+
+      - name: design-intelligence capability scripts compile
+        run: python -m py_compile plugins/design-intelligence/capabilities/*/*.py

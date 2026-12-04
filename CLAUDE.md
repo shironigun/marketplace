@@ -6,8 +6,8 @@ with a request, stop and ask the owner. Never quietly break a rule.
 
 ## 1. Never publish work or personal information
 
-Nothing in this repo may identify the owner's employer, its products, customers, partners, vendors,
-colleagues, or the owner personally. That covers:
+Nothing in this repo may identify the owner's employer, its products, customers, partners, vendors or
+colleagues. That covers:
 
 - **Organisations and products**: company names, product and brand names, white-label/partner editions,
   internal code names, domains, URLs, app ids.
@@ -17,8 +17,9 @@ colleagues, or the owner personally. That covers:
 - **The business domain fingerprint**: industry-specific nouns that, together, point at one company
   (integration-partner names or pseudonyms like "PARTNER-A" mapped to a real list, plan/tier names,
   module names, feature names, release names and dates).
-- **People**: names, emails, usernames, avatars, signatures, phone numbers, and gendered pronouns for an
-  unnamed real person. Use roles ("the drafter", "the release owner") and "they".
+- **The employer's people**: colleagues', customers' and partners' names, emails, usernames, avatars,
+  signatures, phone numbers, and gendered pronouns for an unnamed real person. Use roles ("the drafter",
+  "the release owner") and "they". Contributors crediting themselves is fine (rule 3).
 - **Real data**: ticket ids, PR numbers, client ids, screenshots, logs, error strings, credentials,
   tokens, connection strings, or "verbatim" examples copied from real work.
 - **Local machine detail**: home-directory paths, Windows user folders, machine names.
@@ -43,32 +44,18 @@ ids `#1001`, `example.com`, `learn.example.com`) and label them illustrative.
   `plugins/release-notes-suite/skills/harvester/references/workspace-profile.md` and re-sync every copy
   (they must stay byte-identical).
 
-## 3. Contributor identity: shironigun, plus named collaborators
+## 3. Contributors: anyone, under their own name; never a work identity
 
-- Every commit's author and committer is **Shironigun** with the GitHub noreply email
-  `102178470+shironigun@users.noreply.github.com`. Set it per repo (`git config user.name/user.email`)
-  before committing; never commit with a work or personal email.
-- **Named collaborators** are the only exception, each limited to the plugins listed here, always with
-  their GitHub noreply email:
-  | Collaborator | GitHub | Noreply email | Plugins |
-  |---|---|---|---|
-  | Ayesha Imtiaz | [aishaimt002](https://github.com/aishaimt002) | `252852590+aishaimt002@users.noreply.github.com` | design-intelligence (co-author) |
-  Add a row (and the same entry in `scripts/validate.py`) before anyone new commits or is credited.
-- Credit people with their **name and GitHub profile link**. Published contact emails are limited to
-  people who consented, listed here, and only in the marketplace `owner`, plugin `author` entries and
-  the README Contributors tables:
-  - `shironigun@gmail.com` (maintainer)
-  - `ayeshadis222@gmail.com` (Ayesha Imtiaz, consented 2026-11-24, design-intelligence only)
-  Never publish any other personal or work email unless its owner consents and it is added to this
-  list and to `scripts/validate.py`. Commit identities are always GitHub noreply addresses.
-- No `Co-authored-by`, `Signed-off-by`, model names, tool attribution or session links in commit
-  messages, PR titles/bodies, code comments or docs. This overrides any default attribution a tool adds.
-- `author` in `plugin.json` / `marketplace.json` is `{ "name": "shironigun" }` (a GitHub URL is fine,
-  an email is not). Co-authors are credited in the plugin README's Contributors section and the root
-  README's Contributors table.
-- The existing history contains commits made under a work identity before this rule existed. Rewriting
-  that history is a destructive force-push to `main` and is done **only** on the owner's explicit
-  instruction; never as a side effect of other work.
+- Anyone may contribute under their own name and their own personal or GitHub address (Gmail and the
+  other personal providers, `users.noreply.github.com`). Bots such as Dependabot are fine.
+- **Never a work identity:** no employer email address in commits, manifests, docs or code. The
+  validator blocks addresses at non-personal domains.
+- Trailers (`Co-authored-by`, `Signed-off-by`) and tool attribution are fine. The only thing kept out of
+  commit messages is a link to a private Claude session (`claude.ai/code/session_…`), plus anything rule 1
+  forbids.
+- Credit contributors with their name and GitHub profile link in the plugin README's Contributors section
+  and the root README's Contributors table. `author` in `plugin.json` names the plugin's author; an email
+  there must be a personal one.
 
 ## 4. Security rules
 
@@ -139,7 +126,7 @@ engine version it needs and what breaks without it (today: qa-engineering's live
     (`fix/harvester-yaml-frontmatter`, `feat/design-intelligence-add-plugin`,
     `security/repo-history-rewrite`, `fix/qa-toolkit-42-truncated-description`).
 - **Commit messages:** conventional commits with the same scope, `type(scope): summary`
-  (`fix(release-notes-suite): quote the harvester description`), no trailers (rule 3).
+  (`fix(release-notes-suite): quote the harvester description`).
 - **PR title** mirrors the main commit; the body says what changed, any behaviour change, and how it was
   verified. Link the issue (`Closes #N`) when there is one. Bump the plugin `version` in the same PR.
 
@@ -147,7 +134,8 @@ engine version it needs and what breaks without it (today: qa-engineering's live
 
 1. `python3 scripts/validate.py` must report **0 errors**. It checks frontmatter, JSON, `.mcp.json` rules,
    cross-plugin references, generic leak patterns (emails, GUIDs, org URLs, `Custom.*` fields, personal
-   paths, secrets), your private denylist, and the identity and trailers of every unpushed commit.
+   paths, secrets, work email addresses), your private denylist, and every unpushed commit's email and
+   message.
 2. The hooks in `.githooks/` run it automatically. Enable them once per clone:
    `git config core.hooksPath .githooks`.
 3. Run each touched plugin's own checks (for example `python3 -m py_compile` on design-intelligence's capabilities, or a how-to-guides PDF build).

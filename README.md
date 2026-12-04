@@ -562,8 +562,8 @@ Every rule below is checked by a tool, not left to review alone.
 | Manifests | kebab-case names, semver versions, a licence, a 512 to 2048 px icon, every reached host in `network.hosts` | `scripts/validate.py`, `claude plugin validate --profile directory` |
 | Skills | Parseable frontmatter, name equals folder, third-person description up to 1024 characters, references only to skills in the same plugin | `scripts/validate.py` |
 | MCP servers | `npx` launcher, exact version pins, org values only through `${ENV_VAR}`, one identical definition per server | `scripts/validate.py` |
-| Leaks | No emails beyond consenting maintainers, no GUIDs, org URLs, custom field names, personal paths or secrets; a private denylist for real terms | `scripts/validate.py` on every commit, push and pull request |
-| Identity | Commits from the maintainer or named collaborators, with GitHub noreply addresses and no attribution trailers | `scripts/validate.py`, `.githooks/commit-msg` |
+| Leaks | No company information: no work email addresses, GUIDs, org URLs, custom field names, personal paths or secrets; a private denylist for real terms | `scripts/validate.py` on every commit, push and pull request |
+| Contributors | Anyone, under their own name and a personal or GitHub address; never a work identity | `scripts/validate.py` |
 | Tests | screenplay engine (221 `node:test` cases), standout scripts (7), feature-explainer content lint, design-intelligence compile check | [CI](.github/workflows/validate.yml) |
 | Evaluations | `claude plugin eval` suites: qa-engineering (9 cases), screenplay (16 cases) | Run locally with `claude plugin eval` |
 | Dependencies | Lockfiles committed; Dependabot version and security updates; CodeQL code scanning | GitHub |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marketplace guard: standards + leak scan + contributor identity.
+"""Marketplace guard: standards + leak scan (no employer or company information, no secrets).
 
 Run from the repo root:  python3 scripts/validate.py            (whole repo)
                          python3 scripts/validate.py --staged   (only files staged for commit)
@@ -14,11 +14,11 @@ import json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-# shironigun everywhere; named collaborators (see CLAUDE.md rule 3) by GitHub noreply email only.
-ALLOWED_AUTHOR_NAMES = {"shironigun"}
-COLLABORATORS = {"ayesha imtiaz": "252852590+aishaimt002@users.noreply.github.com",
-                 "aishaimt002": "252852590+aishaimt002@users.noreply.github.com"}
-ALLOWED_AUTHOR_EMAIL = re.compile(r"^(102178470\+)?shironigun@users\.noreply\.github\.com$|^252852590\+aishaimt002@users\.noreply\.github\.com$", re.I)
+# Anyone may contribute under their own name. Personal and GitHub addresses are fine anywhere; an address at
+# any other domain is treated as a possible employer address and blocked (CLAUDE.md rule 3).
+PERSONAL_DOMAINS = r"(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|me|proton|protonmail|pm)\.(com|me)|users\.noreply\.github\.com|github\.com"
+# noreply@ / no-reply@ addresses (bots, tool attribution trailers) are no one's identity, at any domain.
+PERSONAL_EMAIL = re.compile(rf"^(no-?reply@[^@\s]+|[^@\s]+@({PERSONAL_DOMAINS}))$", re.I)
 
 SKIP_DIRS = {".git", "node_modules", "dist", "build", "test-results", "reports"}
 TEXT_EXT = {".md", ".json", ".yml", ".yaml", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".py", ".css",
@@ -27,8 +27,8 @@ SKIP_FILES = {"package-lock.json", "THIRD_PARTY_NOTICES.txt", "cli.mjs"}
 
 # Generic leak patterns that are safe to publish (they name no one).
 GENERIC_LEAKS = [
-    (r"(?<![A-Za-z0-9._%+-])(?!(shironigun|ayeshadis222)@gmail\.com\b)[A-Za-z0-9._%+-]+@(?![A-Za-z0-9.-]*example\.(com|org|net|test)\b)(?!users\.noreply\.github\.com\b)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.(?!md\b|ts\b|js\b|json\b|test\b|invalid\b|localhost\b)[a-z]{2,}\b",
-     "email address that is not a reserved example/test placeholder"),
+    (rf"(?<![A-Za-z0-9._%+-])(?!no-?reply@)[A-Za-z0-9._%+-]+@(?![A-Za-z0-9.-]*example\.(com|org|net|test)\b)(?!({PERSONAL_DOMAINS})\b)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.(?!md\b|ts\b|js\b|json\b|test\b|invalid\b|localhost\b)[a-z]{{2,}}\b",
+     "email address at a non-personal domain (possibly an employer's)"),
     (r"dev\.azure\.com/(?!your-org\b|\$\{|<|\{)[A-Za-z0-9_-]+", "hardcoded Azure DevOps org URL"),
     (r"\b(?!0{8}-0{4}-0{4}-0{4}-0{12})[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
      "GUID (project / tenant / work-item ids must be placeholders)"),
@@ -135,10 +135,10 @@ def check_json(path):
         if not re.fullmatch(r"\d+\.\d+\.\d+", d.get("version", "")): err(path, "version must be semver x.y.z")
         if not d.get("description"): err(path, "description required")
         a = d.get("author", {})
-        if not isinstance(a, dict) or a.get("name", "").lower() not in ALLOWED_AUTHOR_NAMES:
-            err(path, "author.name must be shironigun")
-        if a.get("email") not in (None, "shironigun@gmail.com", "ayeshadis222@gmail.com"):
-            err(path, "author.email may only be the maintainer's public contact")
+        if not isinstance(a, dict) or not a.get("name"):
+            err(path, "author.name required")
+        elif a.get("email") and not PERSONAL_EMAIL.match(a["email"]):
+            err(path, "author.email must be a personal or GitHub address, never a work one")
         for dep in d.get("dependencies", []):
             dn = dep if isinstance(dep, str) else dep.get("name", "")
             dn = dn.split("@")[0]
@@ -153,8 +153,9 @@ def check_json(path):
             extra = [x for x in ("skills", "agents", "commands", "hooks") if os.path.isdir(os.path.join(os.path.dirname(os.path.dirname(path)), x))]
             if extra: err(path, f"connector plugins hold only an .mcp.json, found {extra}")
     if path.endswith(".claude-plugin/marketplace.json"):
-        if d.get("owner", {}).get("email") not in (None, "shironigun@gmail.com"):
-            err(path, "owner.email may only be the maintainer's public contact")
+        oe = d.get("owner", {}).get("email")
+        if oe and not PERSONAL_EMAIL.match(oe):
+            err(path, "owner.email must be a personal or GitHub address, never a work one")
         names = set()
         for p in d.get("plugins", []):
             if p["name"] in names: err(path, f"duplicate plugin {p['name']}")
@@ -188,28 +189,23 @@ def scan_leaks(path, patterns):
             err(f"{path}:{line}", f"{why}: '{m.group(0)[:60]}'")
 
 
-def check_identity(staged):
-    name = sh("git", "config", "user.name").strip()
-    email = sh("git", "config", "user.email").strip()
-    if name.lower() not in ALLOWED_AUTHOR_NAMES or not ALLOWED_AUTHOR_EMAIL.match(email):
-        err("git config", f"commit identity is '{name} <{email}>'; must be shironigun with the GitHub noreply email")
+def check_commits(staged, patterns):
+    """Unpushed commits: any contributor and any trailer, but no work address and no private terms."""
     if staged:
         return
     upstream = sh("git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}").strip() or "origin/main"
-    for line in sh("git", "log", f"{upstream}..HEAD", "--format=%h|%an|%ae|%cn|%ce|%B%x00").split("\x00"):
+    for line in sh("git", "log", f"{upstream}..HEAD", "--format=%h|%ae|%ce|%B%x00").split("\x00"):
         line = line.strip()
         if not line: continue
-        h, an, ae, cn, ce, msg = line.split("|", 5)
-        for who, mail in ((an, ae), (cn, ce)):
-            if who.lower() not in ALLOWED_AUTHOR_NAMES | set(COLLABORATORS) and who != "GitHub":
-                err(f"commit {h}", f"author/committer '{who} <{mail}>' is not shironigun")
-            elif who != "GitHub" and (not ALLOWED_AUTHOR_EMAIL.match(mail) or
-                                      (who.lower() in COLLABORATORS and mail.lower() != COLLABORATORS[who.lower()])):
-                err(f"commit {h}", f"email '{mail}' is not the shironigun noreply address")
-        if re.search(r"(?im)^(co-authored-by|signed-off-by):", msg):
-            err(f"commit {h}", "message has a Co-authored-by/Signed-off-by trailer")
+        h, ae, ce, msg = line.split("|", 3)
+        for mail in {ae, ce}:
+            if not PERSONAL_EMAIL.match(mail):
+                err(f"commit {h}", f"author/committer email '{mail}' is not a personal or GitHub address")
         if re.search(r"claude\.ai/code/session_", msg):
             err(f"commit {h}", "message links a private session")
+        for rx, why in patterns:
+            if re.search(rx, msg):
+                err(f"commit {h}", f"message: {why}")
 
 
 def check_mcp_consistency():
@@ -245,7 +241,7 @@ for f in files(staged):
         check_json(f)  # .vscode/*.json is JSONC (comments allowed) and skipped
     scan_leaks(f, patterns)
 check_mcp_consistency()
-check_identity(staged)
+check_commits(staged, patterns)
 
 for w in warnings: print(w)
 for e in errors: print(e)

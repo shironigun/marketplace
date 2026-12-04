@@ -36,7 +36,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.11",
     "allure-commandline": "^2.43.0",
     "allure-js-commons": "^3.10.2",
     "allure-playwright": "^3.10.2",

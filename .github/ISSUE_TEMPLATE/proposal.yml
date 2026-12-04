@@ -1,0 +1,55 @@
+name: Proposal
+description: Suggest a new plugin, skill or improvement. Agree the idea here before writing code.
+title: "proposal(<scope>): <short summary>"
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are discussed before any code is written. Plugins here ship a **method**: they stay product-neutral,
+        keep organisation facts in a local git-ignored profile, and gate every tracker write behind the user's approval.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - New plugin
+        - qa-toolkit
+        - bug-suite
+        - release-notes-suite
+        - ui-testing
+        - api-testing
+        - qa-engineering
+        - feature-explainer
+        - how-to-guides
+        - design-intelligence
+        - standout
+        - screenplay
+        - Marketplace-wide (docs, tooling, assets)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who has it, how often, and what they do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: The workflow, its human gates, what it reads and what it writes.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and hosts
+      description: MCP servers, packages, and every network host it would reach.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to build this myself as a named collaborator (see CONTRIBUTING.md).

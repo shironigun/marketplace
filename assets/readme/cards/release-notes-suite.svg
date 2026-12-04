@@ -12,8 +12,8 @@
 <rect x="44" y="40" width="108" height="108" rx="26" fill="#fbbf24" fill-opacity=".14" stroke="#fbbf24" stroke-opacity=".5"/>
 <g transform="translate(68 64) scale(2.5)" fill="#fbbf24"><path d="m23 12-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68zm-10 5h-2v-2h2zm0-4h-2V7h2z"/></g>
 <rect x="176" y="44" width="159.72" height="27" rx="13.5" fill="#c7d0e6" fill-opacity="0.16" stroke="#c7d0e6" stroke-opacity=".55"/>
-<text x="255.86" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#c7d0e6">Release management</text><rect x="345.72" y="44" width="174.79999999999998" height="27" rx="13.5" fill="#cbd5e1" fill-opacity="0.16" stroke="#cbd5e1" stroke-opacity=".55"/>
-<text x="433.12" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#cbd5e1">House-style template</text>
+<text x="255.86" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#c7d0e6">Release management</text><rect x="345.72" y="44" width="137.1" height="27" rx="13.5" fill="#93c5fd" fill-opacity="0.16" stroke="#93c5fd" stroke-opacity=".55"/>
+<text x="414.27000000000004" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#93c5fd">Product-neutral</text>
 <text x="176" y="112" font-size="34" font-weight="700" fill="#ffffff">release-notes-suite</text>
 <text x="176" y="140" font-size="17" font-weight="500" fill="#fbbf24">From what shipped to what customers read</text>
 <text x="44" y="196" font-size="16" fill="#c7d0e6">Harvest every shipped ticket and untracked PR, then write short,</text>

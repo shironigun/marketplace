@@ -10,13 +10,22 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shironigun/marketplace/actions/workflows/validate.yml"><img alt="Validate" src="https://github.com/shironigun/marketplace/actions/workflows/validate.yml/badge.svg?branch=main"></a>
+  <a href="#engineering-standards"><img alt="41 skills" src="https://img.shields.io/badge/skills-41-7c9cff"></a>
+  <a href="SECURITY.md"><img alt="Private vulnerability reporting" src="https://img.shields.io/badge/security-private%20reporting-2dd4bf"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-c7d0e6"></a>
+</p>
+
+<p align="center">
   <a href="#the-catalog"><b>Catalog</b></a> ·
   <a href="#which-plugin-for-which-job"><b>Which plugin?</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#trust--safety"><b>Trust &amp; safety</b></a> ·
-  <a href="#contributors"><b>Contributors</b></a> ·
-  <a href="#contributing-a-plugin"><b>Contributing</b></a>
+  <a href="#how-the-marketplace-is-built"><b>Architecture</b></a> ·
+  <a href="#maturity-and-roadmap"><b>Roadmap</b></a> ·
+  <a href="#contributing"><b>Contributing</b></a> ·
+  <a href="#security"><b>Security</b></a>
 </p>
 
 A [Claude Code](https://code.claude.com/docs/en/plugins/overview) **plugin marketplace**: a curated set of
@@ -130,9 +139,9 @@ Select a card to open that plugin's folder and its README.
 | [bug-suite](plugins/bug-suite/) | Bug tracking | 3 | Bugs, Defects and comments in Azure DevOps | Set `ADO_ORG`; browser sign-in | Yes (local profile) |
 | [release-notes-suite](plugins/release-notes-suite/) | Release management | 2 | An inventory and release-note drafts in the session; a local profile after you confirm | An Azure DevOps connection to harvest tickets | Yes (local profile) |
 | [feature-explainer](plugins/feature-explainer/) | Documentation | 1 | A private artifact page you choose to share | Node.js, Python 3 | Yes |
-| [how-to-guides](plugins/how-to-guides/) | Documentation | 1 | A PDF guide on your machine | Node.js, Chrome | Yes |
+| [how-to-guides](plugins/how-to-guides/) | Documentation | 1 | A PDF guide on your machine | Node.js 18+ (`npm ci` once), Chrome | Yes |
 | [design-intelligence](plugins/design-intelligence/) | Design | 6 skills, 1 agent | MUI code in your project; a Figma screen only when you ask | Node.js, Python 3; optional `ADO_ORG` | Yes (local overlay) |
-| [standout](plugins/standout/) | Career | 1 | A fact ledger and a profile draft in a folder you choose; you paste into LinkedIn | Node.js | Yes |
+| [standout](plugins/standout/) | Career | 1 | A fact ledger and a profile draft in a folder you choose; you paste into LinkedIn | Node.js 18+ | Yes |
 | [screenplay](plugins/screenplay/) | Video | 3 skills, 5 agents, 9 commands | Private Motion films on your Claude account; its notes under `~/.screenplay`, never in your app's repo | Node.js 20+, the Motion artifact type; Chrome or Edge to check films | Yes |
 
 **Product-neutral** plugins ship no product data and work on any product: your tracker, product and brand
@@ -152,7 +161,7 @@ Here is the flagship. The rest are under [The plugins in detail](#the-plugins-in
 ## Which plugin for which job
 
 <p align="center">
-  <img src="assets/readme/map.svg" alt="Which plugin for which job: Test it, Track it, Ship it, Design and explain it" width="100%">
+  <img src="assets/readme/map.svg" alt="Which plugin for which job: Test it, Track it, Ship it, Design and explain it, Show it" width="100%">
 </p>
 
 - **Building QA from scratch, or want one front door?** Start with **[qa-engineering](plugins/qa-engineering/)** and type `/qa`.
@@ -169,6 +178,11 @@ Here is the flagship. The rest are under [The plugins in detail](#the-plugins-in
 <p align="center">
   <img src="assets/readme/how-it-works.svg" alt="From marketplace to your session in four steps" width="100%">
 </p>
+
+- **Add the marketplace.** Claude Code clones this repository once and lists its plugins.
+- **Install a plugin.** Pick only what you need, for you, for a project or for one folder.
+- **Run a skill.** In a session, skills appear as `/plugin:skill`, alongside the plugin's agents, commands and MCP servers.
+- **Approve each write.** There are no secrets in the repository: you sign in yourself, and every tracker write waits for your OK.
 
 ---
 
@@ -305,11 +319,7 @@ A QA department has run it live on their own products and projects
 
 <p align="center"><a href="plugins/qa-engineering/"><img src="assets/readme/usecases/qa-engineering.svg" alt="qa-engineering in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How qa-engineering works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/qa-engineering.svg" alt="How qa-engineering works" width="100%"></p>
-</details>
 
 ### [qa-toolkit](plugins/qa-toolkit/)
 
@@ -318,11 +328,7 @@ push them to your tracker. The lightweight, à-la-carte alternative to `qa-engin
 
 <p align="center"><a href="plugins/qa-toolkit/"><img src="assets/readme/usecases/qa-toolkit.svg" alt="qa-toolkit in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How qa-toolkit works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/qa-toolkit.svg" alt="How qa-toolkit works" width="100%"></p>
-</details>
 
 ### [api-testing](plugins/api-testing/)
 
@@ -332,11 +338,7 @@ a review-ready bug. Product-neutral: it works on any HTTP API, with your convent
 
 <p align="center"><a href="plugins/api-testing/"><img src="assets/readme/usecases/api-testing.svg" alt="api-testing in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How api-testing works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/api-testing.svg" alt="How api-testing works" width="100%"></p>
-</details>
 
 ### [ui-testing](plugins/ui-testing/)
 
@@ -346,11 +348,7 @@ your conventions in a local profile.
 
 <p align="center"><a href="plugins/ui-testing/"><img src="assets/readme/usecases/ui-testing.svg" alt="ui-testing in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How ui-testing works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/ui-testing.svg" alt="How ui-testing works" width="100%"></p>
-</details>
 
 ### [bug-suite](plugins/bug-suite/)
 
@@ -359,11 +357,7 @@ Azure DevOps project, in a defined QA house style. Your boards and fields are di
 
 <p align="center"><a href="plugins/bug-suite/"><img src="assets/readme/usecases/bug-suite.svg" alt="bug-suite in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How bug-suite works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/bug-suite.svg" alt="How bug-suite works" width="100%"></p>
-</details>
 
 ### [release-notes-suite](plugins/release-notes-suite/)
 
@@ -373,11 +367,7 @@ technical draft) into audience-facing release notes, one variant per client-faci
 
 <p align="center"><a href="plugins/release-notes-suite/"><img src="assets/readme/usecases/release-notes-suite.svg" alt="release-notes-suite in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How release-notes-suite works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/release-notes-suite.svg" alt="How release-notes-suite works" width="100%"></p>
-</details>
 
 ### [feature-explainer](plugins/feature-explainer/)
 
@@ -391,11 +381,7 @@ layout checks.
 
 <p align="center"><a href="plugins/feature-explainer/"><img src="assets/readme/usecases/feature-explainer.svg" alt="feature-explainer in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How feature-explainer works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/feature-explainer.svg" alt="How feature-explainer works" width="100%"></p>
-</details>
 
 <p align="center"><a href="plugins/feature-explainer/"><img src="assets/readme/previews/feature-explainer.png" alt="An example explainer page for a made-up feature: the journey from customer message to agent reply" width="85%"></a></p>
 
@@ -409,11 +395,7 @@ font and house rules live in your own `howto-brand.json`, never in the plugin.
 
 <p align="center"><a href="plugins/how-to-guides/"><img src="assets/readme/usecases/how-to-guides.svg" alt="how-to-guides in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How how-to-guides works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/how-to-guides.svg" alt="How how-to-guides works" width="100%"></p>
-</details>
 
 <p align="center"><a href="plugins/how-to-guides/"><img src="assets/readme/previews/how-to-guides.png" alt="Three pages of an example guide for a made-up feature: the cover, the summary and contents, and numbered steps" width="85%"></a></p>
 
@@ -426,11 +408,7 @@ the plugin ships only labelled examples. Co-authored by Ayesha Imtiaz and shiron
 
 <p align="center"><a href="plugins/design-intelligence/"><img src="assets/readme/usecases/design-intelligence.svg" alt="design-intelligence in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How design-intelligence works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/design-intelligence.svg" alt="How design-intelligence works" width="100%"></p>
-</details>
 
 ### [standout](plugins/standout/)
 
@@ -444,11 +422,7 @@ each section before it is final. It never logs in to or automates LinkedIn; the 
 
 <p align="center"><a href="plugins/standout/"><img src="assets/readme/usecases/standout.svg" alt="standout in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How standout works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/standout.svg" alt="How standout works" width="100%"></p>
-</details>
 
 ### [screenplay](plugins/screenplay/)
 
@@ -462,20 +436,23 @@ your comments on the film fix its source.
 
 <p align="center"><a href="plugins/screenplay/"><img src="assets/readme/usecases/screenplay.svg" alt="screenplay in action: what you ask and what you get" width="100%"></a></p>
 
-<details>
-<summary><b>How screenplay works</b></summary>
-<br>
 <p align="center"><img src="assets/readme/diagrams/screenplay.svg" alt="How screenplay works" width="100%"></p>
-</details>
 
 ---
 
 ### Requirements (MCP servers) — all self-contained, no secrets
 
-Every plugin is self-contained. Most work the moment they install — they produce test cases, scripts, notes,
-pages, guides or drafts **in the session** with no external dependency: `qa-toolkit`, `release-notes-suite`,
-`api-testing`, `feature-explainer` and `how-to-guides`. `screenplay` bundles no MCP server either: it needs
-Node.js 20 or later and the Motion artifact type, and keeps what it learns under `~/.screenplay`.
+Every plugin is self-contained. Seven need **no MCP server**: `qa-toolkit`, `api-testing`, `release-notes-suite`,
+`feature-explainer`, `how-to-guides`, `standout` and `screenplay`. Some of those still use a local runtime or
+connection:
+
+- `how-to-guides` builds PDFs with Node.js 18+ and Chrome (`npm ci` once in its scripts folder; Python with
+  Pillow only for screenshot callouts).
+- `feature-explainer` uses Node.js and Python 3, and publishes through the Artifact tool; its pages load
+  IBM Plex from Google Fonts.
+- `standout` needs Node.js 18+.
+- `screenplay` needs Node.js 20+ and the Motion artifact type, and keeps what it learns under `~/.screenplay`.
+- `release-notes-suite` reads your tracker through an Azure DevOps connection when it harvests shipped work.
 
 The plugins that talk to other tools **bundle their own MCP servers** (in the plugin's `.mcp.json`), so
 there's no manual MCP config. **No PAT or token is committed or required**: every server signs in with
@@ -543,8 +520,8 @@ git-ignored. `qa-engineering` does the same with its own house-profile; `how-to-
 
 ## Trust & safety
 
-Plugins run with **your** privileges — hooks, MCP servers, and any `bin/` on the Bash PATH. Install only
-plugins you trust. Before installing, you can read a plugin's `.mcp.json`, `hooks/`, and `bin/` in this repo.
+Plugins run with **your** privileges: their hooks, MCP servers and scripts. Install only plugins you trust.
+Before installing, you can read a plugin's `.mcp.json`, `hooks/` and `scripts/` in this repo.
 The plugins here keep **no secrets in the repo**: Azure DevOps signs in interactively (set `ADO_ORG` in the
 shell that launches Claude Code), and framework credentials live in your
 own git-ignored `.env`. See the [plugin security docs](https://code.claude.com/docs/en/plugins/security).
@@ -556,6 +533,66 @@ own git-ignored `.env`. See the [plugin security docs](https://code.claude.com/d
 | Your data stays yours | Product, tracker, brand and credentials live in your own git-ignored files, never in this repo. |
 | Screenshots use demo data | `how-to-guides` takes shots from a local or test build and refuses any other host unless you allow it. |
 | Films never run your app | `screenplay` rebuilds screens from the code with made-up data, never reads app data, and asks before its one download (playwright-core from npm, to check films). |
+| Every change is checked | A validator scans every commit, push and pull request for leaks, secrets, unpinned servers and broken manifests; CI runs it with a read-only token. |
+
+## How the marketplace is built
+
+One repository, one catalog, eleven self-contained plugins. Claude Code reads the catalog when you add the
+marketplace, installs the plugins you pick, and loads their components into your session.
+
+<p align="center">
+  <img src="assets/readme/architecture.svg" alt="How the marketplace is built: the catalog, plugins and components live in this repository; Claude Code installs them into your session; your org facts, credentials and tools stay on your machine, and writes wait for your OK" width="100%">
+</p>
+
+| Layer | What lives there | Who owns the facts |
+|---|---|---|
+| Catalog | `.claude-plugin/marketplace.json`: each plugin's name, category, description and folder | This repository |
+| Plugin | `plugin.json`, icon, README, and the components below | This repository |
+| Components | Skills (the method), agents, commands, hooks, MCP server definitions, helper scripts | This repository |
+| Org facts | Tracker, boards, fields, brand, house profile | **You**, in git-ignored files in your own project |
+| Credentials | Sign-in sessions and tokens | **You**, through each provider's interactive sign-in or your own `.env` |
+| Your tools | Azure DevOps, Playwright, Figma and the MUI docs, reached through the MCP servers the plugins pin | **You**, with your own accounts |
+
+## Engineering standards
+
+Every rule below is checked by a tool, not left to review alone.
+
+| Area | Standard | Enforced by |
+|---|---|---|
+| Manifests | kebab-case names, semver versions, a licence, a 512 to 2048 px icon, every reached host in `network.hosts` | `scripts/validate.py`, `claude plugin validate --profile directory` |
+| Skills | Parseable frontmatter, name equals folder, third-person description up to 1024 characters, references only to skills in the same plugin | `scripts/validate.py` |
+| MCP servers | `npx` launcher, exact version pins, org values only through `${ENV_VAR}`, one identical definition per server | `scripts/validate.py` |
+| Leaks | No emails beyond consenting maintainers, no GUIDs, org URLs, custom field names, personal paths or secrets; a private denylist for real terms | `scripts/validate.py` on every commit, push and pull request |
+| Identity | Commits from the maintainer or named collaborators, with GitHub noreply addresses and no attribution trailers | `scripts/validate.py`, `.githooks/commit-msg` |
+| Tests | screenplay engine (221 `node:test` cases), standout scripts (7), feature-explainer content lint, design-intelligence compile check | [CI](.github/workflows/validate.yml) |
+| Evaluations | `claude plugin eval` suites: qa-engineering (9 cases), screenplay (16 cases) | Run locally with `claude plugin eval` |
+| Dependencies | Lockfiles committed; Dependabot version and security updates; CodeQL code scanning | GitHub |
+
+<p align="center">
+  <img src="assets/readme/quality-gates.svg" alt="Every change passes six gates: branch, pre-commit validator, pre-push validator, pull request, CI, and maintainer merge with a version bump" width="100%">
+</p>
+
+## Maturity and roadmap
+
+Versions follow semver per plugin. **1.x** plugins have settled interfaces; **pre-1.0** plugins are in active
+use but their skills, prompts and outputs may still change between minor versions.
+
+| Plugin | Version | Stage | Planned (documented, not built yet) |
+|---|---|---|---|
+| [qa-engineering](plugins/qa-engineering/) | 0.9.3 | Pre-1.0 | Native support for trackers other than Azure DevOps |
+| [qa-toolkit](plugins/qa-toolkit/) | 1.1.1 | 1.x | |
+| [api-testing](plugins/api-testing/) | 1.1.3 | 1.x | |
+| [ui-testing](plugins/ui-testing/) | 1.3.1 | 1.x | |
+| [bug-suite](plugins/bug-suite/) | 0.4.0 | Pre-1.0 | |
+| [release-notes-suite](plugins/release-notes-suite/) | 0.2.3 | Pre-1.0 | |
+| [feature-explainer](plugins/feature-explainer/) | 0.2.2 | Pre-1.0 | |
+| [how-to-guides](plugins/how-to-guides/) | 0.3.1 | Pre-1.0 | |
+| [design-intelligence](plugins/design-intelligence/) | 0.2.5 | Pre-1.0 | A component library built from an existing codebase ([ROADMAP](plugins/design-intelligence/ROADMAP.md)) |
+| [standout](plugins/standout/) | 0.2.0 | Pre-1.0 | |
+| [screenplay](plugins/screenplay/) | 0.1.0 | Pre-1.0 | |
+
+Known limits today: `qa-engineering` needs Claude Code 2.1.293 or later (its live status pane), and desktop
+UI automation is out of scope.
 
 ## Contributors
 
@@ -564,29 +601,36 @@ own git-ignored `.env`. See the [plugin security docs](https://code.claude.com/d
 | Shironigun (maintainer) | [@shironigun](https://github.com/shironigun) | shironigun@gmail.com | All |
 | Ayesha Imtiaz | [@aishaimt002](https://github.com/aishaimt002) | ayeshadis222@gmail.com | design-intelligence (co-author) |
 
-## Contributing a plugin
+## Contributing
 
-1. Create `plugins/<your-plugin>/`.
-2. Add `.claude-plugin/plugin.json` (`name`, `version`, `description`, `author`).
-3. Add your skills / agents / commands / `.mcp.json` under the plugin directory, plus a short `README.md`.
-4. Add one entry to `.claude-plugin/marketplace.json` (`name`, `description`, `source`, `category`).
-5. Add a row to `PLUGINS` in [`assets/readme/generate.mjs`](assets/readme/generate.mjs) (its own colour, an
-   icon, a tagline and its steps), run `node assets/readme/generate.mjs`, and add its card to
-   [the catalog](#the-catalog) and its banner to the top of its README.
-6. Keep it **product-neutral and secret-free** where possible; put any product/tracker specifics behind a
-   git-ignored config file, never in committed files.
-7. Open a PR into `main`.
+Ideas, bug reports and fixes are welcome. Start with an issue: a
+[bug report](https://github.com/shironigun/marketplace/issues/new?template=bug_report.yml) or a
+[proposal](https://github.com/shironigun/marketplace/issues/new?template=proposal.yml), and agree the change
+before writing code. [CONTRIBUTING.md](CONTRIBUTING.md) covers who can commit, branch and commit names, the
+standards each plugin meets, and the checks to run; [CLAUDE.md](CLAUDE.md) is the full rulebook. Everyone
+follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Report vulnerabilities **privately** through
+[GitHub's private reporting](https://github.com/shironigun/marketplace/security/advisories/new), never in a
+public issue. [SECURITY.md](SECURITY.md) explains the scope and what happens next, and
+[PRIVACY.md](PRIVACY.md) explains what each connection shares with its provider.
 
 ## Docs
 
-- Per-plugin: `plugins/<plugin>/README.md` and `plugins/<plugin>/docs/`.
+- Per-plugin: `plugins/<plugin>/README.md`; the flagship also has [`plugins/qa-engineering/docs/`](plugins/qa-engineering/docs/).
+- Repository: [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CLAUDE.md](CLAUDE.md)
 - Claude Code plugins: [overview](https://code.claude.com/docs/en/plugins/overview) ·
   [install](https://code.claude.com/docs/en/plugins/install) ·
   [CLI reference](https://code.claude.com/docs/en/plugins/cli-reference) ·
   [marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace)
 
-<p align="center"><sub>Made by <a href="https://github.com/shironigun">shironigun</a> · Plugins for testing, releasing and explaining software</sub></p>
-
 ## License
 
-[MIT](LICENSE) © 2026 shironigun and contributors.
+[MIT](LICENSE) © 2026 shironigun and contributors. Third-party components keep their own licences; the README
+icons are Material Icons (Apache-2.0).
+
+---
+
+<p align="center"><sub>Built and maintained by <a href="https://github.com/shironigun">shironigun</a> · Plugins for testing, releasing, explaining and showing software</sub></p>

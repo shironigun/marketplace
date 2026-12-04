@@ -65,6 +65,6 @@ export const problemDetails = z
     title: looseString,
     status: z.number().optional(),
     detail: looseString,
-    errors: z.record(z.unknown()).optional(),
+    errors: z.record(z.string(), z.unknown()).optional(),
   })
   .passthrough();

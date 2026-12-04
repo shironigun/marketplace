@@ -1,8 +1,8 @@
 # SP5 — QA Orchestrator + qa-context + house-profile scaffold (spec)
 
 Status: in progress (2026-10-08). First sub-project of **Phase 2** (QA Engineering expansion). Foundation
-that SP6–SP11 plug into. Design: the QA Engineering Plugin artifact
-(https://claude.ai/artifact/R4DPcqGmL5DTs9s7tTAFsW). No new engines, **no ADO writes** — this is the skeleton.
+that SP6–SP11 plug into. Design: the QA Engineering Plugin design note
+(kept privately by the maintainer). No new engines, **no ADO writes** — this is the skeleton.
 
 ## 1. Goal
 Turn the plugin's entry point into **one AI QA orchestrator** that reads a QA's intent + the available

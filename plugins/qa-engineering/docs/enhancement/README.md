@@ -92,8 +92,8 @@ Standards** with a per-phase self-check; **`framework-reviewer` + `reuse-guardia
 The plugin (renamed `test-automation-kit` → **`qa-engineering`**, 2026-10-08) now expands into **the single
 AI QA Engineering plugin** for the whole QA loop: *story → understand/gaps → QA review → cases → ADO plan/
 suite → API+UI automation (levels) → run → investigate → defect*, plus the mirror *codebase → QA* direction.
-Design (architecture, capability matrix, workflows, roadmap): the **QA Engineering Plugin** artifact
-(https://claude.ai/artifact/R4DPcqGmL5DTs9s7tTAFsW).
+Design (architecture, capability matrix, workflows, roadmap): the **QA Engineering Plugin** design note
+(kept privately by the maintainer).
 
 **Approach:** product-neutral engines + a team **house profile** (user-supplied, git-ignored config) so the core
 stays shareable; **QA in control at every gate**; ADO *writes* only behind a confirmed gate. **Unlock:** the

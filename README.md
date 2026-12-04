@@ -179,6 +179,11 @@ Here is the flagship. The rest are under [The plugins in detail](#the-plugins-in
   <img src="assets/readme/how-it-works.svg" alt="From marketplace to your session in four steps" width="100%">
 </p>
 
+- **Add the marketplace.** Claude Code clones this repository once and lists its plugins.
+- **Install a plugin.** Pick only what you need, for you, for a project or for one folder.
+- **Run a skill.** In a session, skills appear as `/plugin:skill`, alongside the plugin's agents, commands and MCP servers.
+- **Approve each write.** There are no secrets in the repository: you sign in yourself, and every tracker write waits for your OK.
+
 ---
 
 ## Quick start

@@ -241,27 +241,26 @@ ${body}`);
 
 // ---- How a plugin reaches your session ----
 function howItWorks() {
-  const W = 1280, H = 330;
+  // Picture first: an icon, a step title and the command for each step. The README's bullets carry the detail.
+  const W = 1280, H = 290;
   const steps = [
-    { icon: 'Storefront', title: 'Add the marketplace', text: 'Claude Code clones this repo once and lists its plugins.', code: 'marketplace add' },
-    { icon: 'Download', title: 'Install a plugin', text: 'Pick only what you need, for you, a project or one folder.', code: 'plugin install' },
-    { icon: 'Terminal', title: 'Use it in a session', text: 'Skills as /plugin:skill, agents, commands and MCP servers.', code: '/qa-engineering:qa' },
-    { icon: 'VerifiedUser', title: 'Stay in control', text: 'No secrets in the repo; every tracker write waits for your OK.', code: 'browser sign-in · your .env' },
+    { icon: 'Storefront', title: 'Add the marketplace', code: 'marketplace add' },
+    { icon: 'Download', title: 'Install a plugin', code: 'plugin install' },
+    { icon: 'Terminal', title: 'Run a skill', code: '/qa-engineering:qa' },
+    { icon: 'VerifiedUser', title: 'Approve each write', code: 'your OK · your sign-in' },
   ];
   const sw = (W - 64 * 2 - 40 * 3) / 4;
   const body = steps.map((s, i) => {
-    const x = 64 + i * (sw + 40);
-    const lines = wrap(s.text, 15, sw - 40);
-    return `<rect x="${x}" y="96" width="${sw}" height="190" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
-<circle cx="${x + 40}" cy="140" r="22" fill="#7c9cff" fill-opacity=".16" stroke="#7c9cff" stroke-opacity=".5"/>
-${icon(s.icon, x + 28, 128, 24, '#9db4ff')}
-<text x="${x + 74}" y="134" font-size="13" font-weight="700" letter-spacing="1.5" fill="#8b97b8">STEP ${i + 1}</text>
-<text x="${x + 74}" y="156" font-size="16" font-weight="700" fill="#ffffff">${esc(s.title)}</text>
-${lines.map((l, j) => `<text x="${x + 20}" y="${202 + j * 21}" font-size="15" fill="#c7d0e6">${esc(l)}</text>`).join('\n')}
-<text x="${x + 20}" y="266" font-size="13" fill="#9db4ff" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">${esc(s.code)}</text>
-${i < 3 ? `<path d="M${x + sw + 8} 190h24m-8 -8 8 8-8 8" fill="none" stroke="#7c9cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
+    const x = 64 + i * (sw + 40), cx = x + sw / 2;
+    return `<rect x="${x}" y="96" width="${sw}" height="160" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<text x="${x + 20}" y="124" font-size="13" font-weight="700" letter-spacing="1.5" fill="#8b97b8">STEP ${i + 1}</text>
+<circle cx="${cx}" cy="150" r="28" fill="#7c9cff" fill-opacity=".16" stroke="#7c9cff" stroke-opacity=".5"/>
+${icon(s.icon, cx - 15, 135, 30, '#9db4ff')}
+<text x="${cx}" y="208" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">${esc(s.title)}</text>
+<text x="${cx}" y="236" text-anchor="middle" font-size="13" fill="#9db4ff" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">${esc(s.code)}</text>
+${i < 3 ? `<path d="M${x + sw + 8} 176h24m-8 -8 8 8-8 8" fill="none" stroke="#7c9cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
   }).join('\n');
-  return svg(W, H, 'How a plugin reaches your session', `${frame('how', W, H, '#7c9cff', 26)}
+  return svg(W, H, 'How a plugin reaches your session: add the marketplace, install a plugin, run a skill, approve each write', `${frame('how', W, H, '#7c9cff', 26)}
 <text x="64" y="66" font-size="28" font-weight="700" fill="#ffffff">From marketplace to your session</text>
 ${body}`);
 }

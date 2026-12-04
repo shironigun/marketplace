@@ -119,8 +119,6 @@ const DOC_TYPES = {
 };
 
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// marked hands image alt text over already entity-encoded; decode it once so esc() doesn't double-encode.
-const unesc = (s = '') => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);
 const slug = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const ICONS = {
@@ -138,7 +136,7 @@ const LABELS = { note: 'Note', tip: 'Tip', important: 'Important', warning: 'War
 const sections = [];
 let docTitle = meta.title;
 const figure = (href, alt) => {
-  const caption = unesc(alt);
+  const caption = alt; // marked 18 hands alt text over raw; esc() encodes it once
   return `<figure><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(href)}" alt="${esc(caption)}"></div>` +
     (caption ? `<figcaption>${esc(caption)}</figcaption>` : '') + '</figure>';
 };

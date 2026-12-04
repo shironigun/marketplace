@@ -10,8 +10,8 @@
   "license": "MIT",
   "type": "commonjs",
   "dependencies": {
-    "marked": "^14.1.4",
-    "playwright-core": "^1.49.1"
+    "marked": "^18.4.0",
+    "playwright-core": "^1.65.1"
   },
   "private": true
 }

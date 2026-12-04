@@ -17,13 +17,10 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in issues, pull requests
 
 ## Who can commit
 
-Commits come from the maintainer, **shironigun**, and from **named collaborators** listed in
-[`CLAUDE.md`](CLAUDE.md) (rule 3) and in `scripts/validate.py`. The validator rejects commits from anyone else,
-by design: it is how this repository keeps author identities and published contact details under control.
-
-To contribute code, open a proposal first. If the maintainer agrees, they add you as a named collaborator for
-the plugins you will work on. Your commits must then use your **GitHub noreply email**, never a work or
-personal address.
+Anyone can contribute under their own name, with a personal or GitHub noreply email. Never commit with a
+work email: the validator blocks addresses at non-personal domains, because this repository must not carry
+any employer's information ([`CLAUDE.md`](CLAUDE.md), rules 1 and 3). Trailers such as `Co-authored-by` are
+fine.
 
 ## Set up a clone
 
@@ -31,8 +28,8 @@ personal address.
 git clone https://github.com/shironigun/marketplace.git
 cd marketplace
 git config core.hooksPath .githooks            # runs the validator on commit and push
-git config user.name  "<your GitHub name>"     # as listed in CLAUDE.md
-git config user.email "<id>+<login>@users.noreply.github.com"
+git config user.name  "<your name>"
+git config user.email "<id>+<login>@users.noreply.github.com"   # or a personal address, never a work one
 python3 -m pip install pyyaml                  # the validator needs PyYAML
 ```
 
@@ -46,7 +43,7 @@ for private terms that must never be committed. The validator scans every tracke
   `scope` is the plugin folder, or `repo` / `assets` / `docs` for marketplace-wide work.
   Example: `fix/release-notes-suite-yaml-frontmatter`.
 - **Commits** follow conventional commits with the same scope: `fix(release-notes-suite): quote the harvester description`.
-  No `Co-authored-by` or `Signed-off-by` trailers, model names, tool attribution or session links.
+  No links to private Claude sessions.
 - **Never commit to `main`.** Changes land through a pull request. The PR title mirrors the main commit; the
   body says what changed, any behaviour change, and how you verified it, and links the issue (`Closes #N`).
 - **Bump the plugin's `version`** (semver) in `.claude-plugin/plugin.json` in the same pull request.

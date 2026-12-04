@@ -631,6 +631,21 @@ public issue. [SECURITY.md](SECURITY.md) explains the scope and what happens nex
 [MIT](LICENSE) © 2026 shironigun and contributors. Third-party components keep their own licences; the README
 icons are Material Icons (Apache-2.0).
 
+## More from Mahmood
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://github.com/shironigun/Redline"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/redline.svg" alt="Redline: user story to reviewed tests and bugs" width="100%"></a></td>
+    <td width="33%"><a href="https://shironigun.github.io/case-studies/ai-evaluation"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/evals.svg" alt="Skills Evals Lab: releasing AI features you can trust" width="100%"></a></td>
+    <td width="33%"><a href="https://beacon-demo-2f8e.onrender.com"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/beacon.svg" alt="Beacon: board analytics that follow your filters" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://shironigun.github.io"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/portfolio.svg" alt="Portfolio: case studies and the thinking behind them" width="100%"></a></td>
+    <td width="33%"><a href="https://github.com/shironigun/PortSwigger-Learning"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/security.svg" alt="Web security labs: PortSwigger Academy lab write-ups" width="100%"></a></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
 ---
 
 <p align="center"><sub>Built and maintained by <a href="https://github.com/shironigun">shironigun</a> · Plugins for testing, releasing, explaining and showing software</sub></p>

@@ -631,7 +631,7 @@ public issue. [SECURITY.md](SECURITY.md) explains the scope and what happens nex
 [MIT](LICENSE) © 2026 shironigun and contributors. Third-party components keep their own licences; the README
 icons are Material Icons (Apache-2.0).
 
-## More from Mahmood
+## More from shironigun
 
 <table>
   <tr>

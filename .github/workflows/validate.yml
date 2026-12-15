@@ -67,3 +67,13 @@ jobs:
 
       - name: design-intelligence capability scripts compile
         run: python -m py_compile plugins/design-intelligence/capabilities/*/*.py
+
+      # Dependency bumps to the template must install and build the way a user's scaffold will.
+      # --ignore-scripts: the template needs no install hooks, so none from its dependencies run here.
+      - name: qa-engineering template install
+        working-directory: plugins/qa-engineering/template
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: qa-engineering template typecheck and lint
+        working-directory: plugins/qa-engineering/template
+        run: npm run typecheck && npm run lint

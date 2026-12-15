@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Marketplace guard: standards + leak scan (no employer or company information, no secrets).
 
-Run from the repo root:  python3 scripts/validate.py            (whole repo)
+Run from the repo root:  python3 scripts/validate.py            (every file a push could publish)
                          python3 scripts/validate.py --staged   (only files staged for commit)
 Exit code 0 = clean, 1 = at least one ERROR.
 
 Private terms (employer, product, client, partner, people names) must NEVER be written into this
 public repo, not even here. Put them, one regex per line, in `.leak-denylist.local` at the repo root
-(git-ignored). This script reads that file if it exists.
+(git-ignored). This script reads that file if it exists, and from a linked worktree it reads the
+main checkout's copy.
 """
 import json, os, re, subprocess, sys
 
@@ -42,9 +43,17 @@ def sh(*args):
     return subprocess.run(args, capture_output=True, text=True).stdout
 
 
+def denylist_path():
+    """This checkout's denylist, else the main checkout's: the file is git-ignored, so linked worktrees lack it."""
+    here = os.path.join(ROOT, ".leak-denylist.local")
+    common = sh("git", "rev-parse", "--git-common-dir").strip()
+    main = os.path.join(os.path.dirname(os.path.abspath(common)), ".leak-denylist.local") if common else here
+    return next((p for p in (here, main) if os.path.exists(p)), None)
+
+
 def load_denylist():
-    p = os.path.join(ROOT, ".leak-denylist.local")
-    if not os.path.exists(p):
+    p = denylist_path()
+    if not p:
         return []
     out = []
     for line in open(p, encoding="utf-8"):
@@ -57,6 +66,11 @@ def load_denylist():
 def files(staged):
     if staged:
         return [f for f in sh("git", "diff", "--cached", "--name-only", "--diff-filter=ACMR").splitlines() if os.path.isfile(f)]
+    # Only what a push can publish: tracked files plus untracked ones git does not ignore.
+    listed = [f for f in sh("git", "ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0") if os.path.isfile(f)]
+    if listed:
+        return listed
+    # Not a git checkout (e.g. a downloaded archive): over-scan the disk rather than pass on nothing.
     out = []
     for d, dirs, fs in os.walk("."):
         dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
@@ -229,8 +243,8 @@ def check_mcp_consistency():
 staged = "--staged" in sys.argv
 all_skill_files = [os.path.join(d, "SKILL.md") for d, _, fs in os.walk("plugins") if "SKILL.md" in fs and "node_modules" not in d]
 patterns = GENERIC_LEAKS + load_denylist()
-if not os.path.exists(".leak-denylist.local"):
-    warn(".leak-denylist.local", "missing: private-term scan skipped (create it locally, never commit it)")
+if not denylist_path():
+    warn(".leak-denylist.local", "missing here and in the main checkout: private-term scan skipped (create it locally, never commit it)")
 
 for f in files(staged):
     f = f.replace(os.sep, "/")
